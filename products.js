@@ -1,146 +1,16 @@
-// products.js — SoraHome data store (Dụng cụ vệ sinh & Tiện ích gia đình thông minh)
+// products.js — SoraHome data store (2 sản phẩm vệ sinh khe rãnh & đa năng giá gốc)
 const PRODUCTS = [
   {
     id: 1,
-    name: "Cây Gạt Nước Đầu Xoay 360 Độ",
-    shortName: "Cây Gạt Nước Xoay 360°",
-    category: "glass",
-    categoryName: "Gạt Nước & Lau Kính",
-    price: 35000,
-    originalPrice: 58000,
-    rating: 4.9,
-    reviewsCount: 185,
-    tag: "Bán chạy",
-    description: "Khớp nối xoay linh hoạt 360 độ cùng cán rút inox dài đến 125cm có lẫy gạt khóa giữa thân. Lưỡi gạt silicon trắng đục 35cm mềm mịn, gạt sạch 100% vệt nước trên kính, gương và sàn nhà.",
-    longDesc: "Cây gạt nước thông minh SoraHome sở hữu cơ chế khớp xoay 360 độ đa hướng linh hoạt cùng thân cán inox rút gọn có lẫy gạt khóa chắc chắn ở giữa, giúp kéo dài đến 125cm để với tới vách kính cao hay thu gọn tiện lợi. Thanh nẹp nhôm 2 vít cố định chắc chắn lưỡi silicon trắng đục bản rộng 35cm ép sát tuyệt đối vào mặt kính, gương phòng tắm và sàn gạch men, quét sạch nước đọng chỉ trong một đường lướt duy nhất.",
-    spec: "Chiều dài cán: ~125cm (có lẫy gạt khóa rút gọn) • Bản rộng lưỡi gạt: 35cm • Trọng lượng: ~280g • Trục xoay 360°",
-    material: "Cán Inox chống gỉ, Thanh nẹp nhôm 2 vít, Khớp nhựa PP & Lưỡi silicon trắng đục",
-    cardBg: "#F0F9FF",
-    cardAccent: "#0284C7",
-    image: "images/products/cay-gat-nuoc-360-1.jpg",
-    gallery: [
-      "images/products/cay-gat-nuoc-360-1.jpg",
-      "images/products/cay-gat-nuoc-360-2.jpg",
-      "images/products/cay-gat-nuoc-360-3.jpg",
-      "images/products/cay-gat-nuoc-360-4.jpg",
-      "images/products/cay-gat-nuoc-360-5.jpg"
-    ]
-  },
-  {
-    id: 2,
-    name: "Cây Chà Góc Tường Gạt Nước 2in1",
-    shortName: "Cây Chà Góc Tường 2in1",
-    category: "bathroom",
-    categoryName: "Vệ Sinh Phòng Tắm & Toilet",
-    price: 45000,
-    originalPrice: 75000,
-    rating: 5.0,
-    reviewsCount: 214,
-    tag: "Góc hẹp chuyên dụng",
-    description: "Thiết kế đầu chổi chữ V 90 độ ôm sát góc tường và đường ron gạch. Tích hợp 3 hàng cước cứng PP chà sạch rong rêu và lưỡi cao su vàng gạt khô nước 2 trong 1.",
-    longDesc: "Dụng cụ vệ sinh chuyên dụng giải quyết triệt để góc chết và vết ố vàng nơi chân tường, góc nhà tắm và đường chỉ gạch. Đầu cọ tam giác chữ V góc nhọn 90 độ với 3 hàng sợi cước PP mật độ cao len lỏi sâu vào khe gạch nhỏ nhất để đánh bật rêu mốc. Ngay bên hông đầu chải là lưỡi cao su vàng đàn hồi giúp cọ sạch đến đâu gạt khô ngay đến đó. Cán inox tạo rãnh chống trượt dài 115cm giúp đứng vệ sinh thoải mái không cần khom lưng.",
-    spec: "Chiều dài cán: ~115cm • Đầu cọ chữ V: ~23cm x 5cm • Trọng lượng: ~320g • Đầu nhọn 90°",
-    material: "Cán Inox tạo rãnh, Lông cước PP cứng 3 hàng & Lưỡi cao su vàng",
-    cardBg: "#F8FAFC",
-    cardAccent: "#0EA5E9",
-    image: "images/products/cay-cha-goc-tuong-2in1-1.jpg",
-    gallery: [
-      "images/products/cay-cha-goc-tuong-2in1-1.jpg",
-      "images/products/cay-cha-goc-tuong-2in1-2.jpg",
-      "images/products/cay-cha-goc-tuong-2in1-3.jpg",
-      "images/products/cay-cha-goc-tuong-2in1-4.jpg",
-      "images/products/cay-cha-goc-tuong-2in1-5.jpg"
-    ]
-  },
-  {
-    id: 3,
-    name: "Cây Chà Sàn Gạt Nước 3in1",
-    shortName: "Cây Chà Sàn 3in1",
-    category: "bathroom",
-    categoryName: "Vệ Sinh Phòng Tắm & Toilet",
-    price: 59000,
-    originalPrice: 95000,
-    rating: 5.0,
-    reviewsCount: 342,
-    tag: "Bestseller Nhà Tắm",
-    description: "Đột phá 3 trong 1: 2 vùng lông cước cứng PP đánh bay vết ố, lưỡi gạt silicon cam 22cm vét khô nước tức thì, và 2 lỗ van cao su đen châm nước lau sàn trực tiếp cùng khớp xoay 120°.",
-    longDesc: "Giải pháp toàn diện cho sàn nhà tắm và ban công. Đầu chải bản 22cm trang bị 2 vùng lông cước cứng PP giúp đánh bay mảng bám xà phòng, cặn canxi và vết ố lâu ngày trên nền gạch men. Lưỡi gạt silicon cam dẻo dai giúp gạt phẳng nước tràn trên sàn nhanh chóng. Trên lưng chổi tích hợp 2 lỗ van cao su ziczac đen dùng để châm nước lau sàn trực tiếp, giữ ẩm và tạo bọt đều. Cán inox dài 120cm kèm khớp xoay 120° giúp đứng chà thoải mái.",
-    spec: "Chiều dài cán: ~120cm • Bản chải rộng: 22cm • Trục xoay 120° • 2 lỗ van châm nước lau sàn",
-    material: "Cán thép không gỉ, Nhựa ABS chịu lực, Lông cọ PP & Lưỡi silicon cam",
-    cardBg: "#FFF7ED",
-    cardAccent: "#F97316",
-    image: "images/products/cay-cha-san-3in1-1.jpg",
-    gallery: [
-      "images/products/cay-cha-san-3in1-1.jpg",
-      "images/products/cay-cha-san-3in1-2.jpg",
-      "images/products/cay-cha-san-3in1-3.jpg",
-      "images/products/cay-cha-san-3in1-4.jpg",
-      "images/products/cay-cha-san-3in1-5.jpg"
-    ]
-  },
-  {
-    id: 4,
-    name: "Cây Lau Nhà Tự Vắt Bàn Lau 45cm",
-    shortName: "Cây Lau Nhà 45cm",
-    category: "floor",
-    categoryName: "Vệ Sinh Sàn & Lau Nhà",
-    price: 149000,
-    originalPrice: 220000,
-    rating: 5.0,
-    reviewsCount: 428,
-    tag: "Phòng Khách & Sàn Lớn",
-    description: "Bàn lau siêu rộng 45cm nhân đôi diện tích làm sạch, cán inox cao 140cm đứng lau không mỏi lưng. Tích hợp 2 lỗ van cao su châm nước lau sàn trực tiếp cùng bông Microfiber 3 rãnh siêu thấm.",
-    longDesc: "Cây lau nhà bản lớn 45cm SoraHome giúp rút ngắn thời gian lau dọn toàn bộ ngôi nhà. Trên mặt bàn lau tích hợp sẵn 2 lỗ van cao su chữ thập giúp bạn châm trực tiếp nước lau sàn tiện lợi mà không phải nhúng xô nhiều lần. Khớp xoay 360° linh hoạt luồn sâu gầm tủ, gầm sofa. Cán inox 3 khúc lắp chắc chắn dài 140cm với tay cầm lỗ treo gọn, đi kèm bông Microfiber 3 rãnh dệt sợi mịn thấm hút nhanh và an toàn cho sàn gỗ, gạch men.",
-    spec: "Bàn lau: 45cm x 12cm • Chiều dài cán: 140cm • 2 lỗ van châm nước lau sàn • Kèm bông Microfiber 3 rãnh",
-    material: "Cán Inox sáng, Nhựa ABS cao cấp & Tấm lau Microfiber 3 rãnh",
-    cardBg: "#F0FDF4",
-    cardAccent: "#16A34A",
-    image: "images/products/cay-lau-nha-tu-vat-45cm-1.jpg",
-    gallery: [
-      "images/products/cay-lau-nha-tu-vat-45cm-1.jpg",
-      "images/products/cay-lau-nha-tu-vat-45cm-2.jpg",
-      "images/products/cay-lau-nha-tu-vat-45cm-3.jpg",
-      "images/products/cay-lau-nha-tu-vat-45cm-4.jpg",
-      "images/products/cay-lau-nha-tu-vat-45cm-5.jpg"
-    ]
-  },
-  {
-    id: 5,
-    name: "Bộ Cọ Toilet Và Chà Sàn 2 Đầu Đa Năng MT5",
-    shortName: "Bộ Cọ Toilet 2 Đầu MT5",
-    category: "bathroom",
-    categoryName: "Vệ Sinh Phòng Tắm & Toilet",
-    price: 49000,
-    originalPrice: 79000,
-    rating: 4.9,
-    reviewsCount: 176,
-    tag: "2 Đầu Đa Năng",
-    description: "Bộ 2 đầu cọ chuyên dụng cán inox 43cm: 1 đầu cọ tròn silicon TPR mềm dẻo không trầy men sứ + 1 đầu chổi chéo cước cứng chà ron gạch & góc kẹt, kèm hộp đế thoáng khí đặt sàn hoặc dán tường.",
-    longDesc: "Bộ cọ vệ sinh 2 đầu đa năng MT5 SoraHome tích hợp 2 cây cọ cán inox dài 43cm trong cùng 1 hộp đế gọn gàng: cây cọ tròn đầu silicon TPR đàn hồi cọ sạch mọi ngóc ngách dưới vành bồn cầu mà không làm trầy men sứ; cây chổi chéo cước nylon cứng chuyên xử lý ron gạch, khe hẹp và chân bồn cầu. Hộp đế thiết kế vát mở hông giúp thoát hơi nhanh, chống đọng nước, có sẵn rãnh gài dán tường chắc chắn hoặc đặt đứng trên sàn.",
-    spec: "Kích thước hộp: 20 x 11 x 43cm • Trọng lượng: 700g • 1 cọ silicon TPR + 1 cọ chéo cước cứng",
-    material: "Nhựa PP, Silicon TPR, Cước nylon & Cán Inox 201",
-    cardBg: "#EFF6FF",
-    cardAccent: "#2563EB",
-    image: "images/products/bo-co-toilet-3in1-1.jpg",
-    gallery: [
-      "images/products/bo-co-toilet-3in1-1.jpg",
-      "images/products/bo-co-toilet-3in1-2.jpg",
-      "images/products/bo-co-toilet-3in1-3.jpg",
-      "images/products/bo-co-toilet-3in1-4.jpg",
-      "images/products/bo-co-toilet-3in1-5.jpg"
-    ]
-  },
-  {
-    id: 6,
     name: "Bàn Chải Mini Đa Năng Chà Khe Hẹp",
     shortName: "Bàn Chải Mini Đa Năng",
-    category: "bathroom",
-    categoryName: "Vệ Sinh Phòng Tắm & Toilet",
-    price: 15000,
-    originalPrice: 25000,
+    category: "crevice",
+    categoryName: "Bàn Chải Khe Hẹp & Đa Năng",
+    price: 8000,
+    originalPrice: 15000,
     rating: 4.9,
     reviewsCount: 94,
-    tag: "Khe Hẹp Đa Năng",
+    tag: "Giá gốc tốt nhất",
     description: "Thiết kế nhỏ gọn với tay cầm công thái học uốn cong có lỗ treo và sợi cước nylon dày chống mài mòn. Chuyên dùng chà rãnh cửa sổ, chân vòi lavabo, khe bàn phím, góc bếp và nội thất ô tô.",
     longDesc: "Bàn Chải Mini Đa Năng SoraHome là trợ thủ đắc lực giúp làm sạch các khe hẹp và vết bẩn cứng đầu mà bàn chải lớn không chạm tới được. Đầu cọ thon gọn với mật độ sợi lông cước nylon cứng cáp giúp đánh bay bụi bẩn trong rãnh trượt cửa sổ, cặn bám quanh chân vòi lavabo, khe ron gạch, khe bàn phím và góc bếp mà không gây trầy xước bề mặt. Tay cầm nhựa PP nguyên sinh phối 2 tông màu Bắc Âu trang nhã, uốn cong chống trượt khi ướt và có sẵn lỗ treo tiện lợi.",
     spec: "Thiết kế cầm tay nhỏ gọn • Tay cầm 2 tông màu có lỗ treo • Sợi cước nylon dày bền bỉ",
@@ -155,12 +25,36 @@ const PRODUCTS = [
       "images/products/ban-chai-mini-4.jpg",
       "images/products/ban-chai-mini-5.jpg"
     ]
+  },
+  {
+    id: 2,
+    name: "Bàn Chải Vệ Sinh Khe Rãnh 23cm",
+    shortName: "Bàn Chải Khe Rãnh 23cm",
+    category: "crevice",
+    categoryName: "Bàn Chải Khe Hẹp & Đa Năng",
+    price: 2000,
+    originalPrice: 5000,
+    rating: 5.0,
+    reviewsCount: 128,
+    tag: "Lẻ 1 / Combo 3 / Combo 5",
+    description: "Thân dài 23cm thon gọn, đầu chổi uốn cong nhẹ dễ len sâu vào rãnh cửa lùa, khe bồn rửa, bếp ga và ron gạch. Sợi cước nylon đen mật độ cao cắt phẳng đều đánh bay cặn bẩn nhanh chóng.",
+    longDesc: "Bàn Chải Vệ Sinh Khe Rãnh 23cm SoraHome chuyên trị các khe rãnh hẹp và sâu như đường ray cửa lùa, khe tủ lạnh, mép bồn rửa lavabo, bếp ga và đường ron gạch nhà tắm. Thiết kế sống lưng gia cố chắc chắn giúp tì lực hiệu quả, đầu chổi uốn cong nhẹ tiếp cận góc khuất dễ dàng và tay cầm có sẵn lỗ treo tiện lợi. Có sẵn 3 tùy chọn mua Lẻ 1 cái (2.000đ), Combo 3 cái (6.000đ) hoặc Combo 5 cái (10.000đ) trên Shopee.",
+    spec: "Chiều dài: 23cm • Tùy chọn: Lẻ 1 cái / Combo 3 cái / Combo 5 cái • Tay cầm có lỗ treo",
+    material: "Nhựa PP cứng cáp & Sợi cước nylon đen mật độ cao",
+    cardBg: "#F8FAFC",
+    cardAccent: "#0284C7",
+    image: "images/products/ban-chai-khe-ranh-1.jpg",
+    gallery: [
+      "images/products/ban-chai-khe-ranh-1.jpg",
+      "images/products/ban-chai-khe-ranh-2.jpg",
+      "images/products/ban-chai-khe-ranh-3.jpg",
+      "images/products/ban-chai-khe-ranh-4.jpg",
+      "images/products/ban-chai-khe-ranh-5.jpg"
+    ]
   }
 ];
 
 const CATEGORIES = [
-  { id: "all", name: "Tất cả dụng cụ" },
-  { id: "floor", name: "Vệ sinh sàn & Lau nhà" },
-  { id: "bathroom", name: "Phòng tắm & Toilet" },
-  { id: "glass", name: "Gạt nước & Lau kính" }
+  { id: "all", name: "Tất cả sản phẩm" },
+  { id: "crevice", name: "Bàn chải khe hẹp & Đa năng" }
 ];
