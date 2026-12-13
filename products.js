@@ -51,10 +51,37 @@ const PRODUCTS = [
       "images/products/ban-chai-khe-ranh-4.jpg",
       "images/products/ban-chai-khe-ranh-5.jpg"
     ]
+  },
+  {
+    id: 3,
+    name: "Cọ Rửa Bồn Inox Đa Năng (Có Bọc)",
+    category: "kitchen",
+    price: 9000,
+    originalPrice: 15000,
+    rating: 5.0,
+    reviews: 12,
+    sold: 48,
+    badge: "Bán chạy",
+    image: "images/products/co-rua-bon-inox-1.jpg",
+    shortDesc: "Sợi thép không gỉ đan dày cứng cáp, tay cầm bọc inox kín chống xước tay, có móc treo chữ D tiện lợi.",
+    specs: [
+      "Chất liệu: Thép không gỉ (Inox) đan dày bền bỉ",
+      "Thiết kế: Tay cầm có bọc inox êm tay, móc treo chữ D",
+      "Trọng lượng: ~80g | Mã sản phẩm: OTK196",
+      "Công dụng: Chà bồn rửa chén inox, lưới lọc rác, đáy nồi chảo, bếp gas"
+    ],
+    gallery: [
+      "images/products/co-rua-bon-inox-1.jpg",
+      "images/products/co-rua-bon-inox-2.jpg",
+      "images/products/co-rua-bon-inox-3.jpg",
+      "images/products/co-rua-bon-inox-4.jpg",
+      "images/products/co-rua-bon-inox-5.jpg"
+    ]
   }
 ];
 
 const CATEGORIES = [
   { id: "all", name: "Tất cả sản phẩm" },
-  { id: "crevice", name: "Bàn chải khe hẹp & Đa năng" }
+  { id: "crevice", name: "Bàn chải khe hẹp & Đa năng" },
+  { id: "kitchen", name: "Cọ rửa bếp & Bồn Inox" }
 ];
