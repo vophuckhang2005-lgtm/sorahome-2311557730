@@ -207,18 +207,17 @@ function renderFloatingHelp() {
 
         <!-- Suggestion Chips (Horizontal Scrollable) -->
         <div class="chat-suggestion-chips" id="chat-suggestion-chips">
-          <button type="button" class="chat-chip-btn" onclick="sendChatChip('Cây lau nhà tự vắt có dùng được cho sàn gỗ không?')">Lau sàn gỗ & gạch</button>
-          <button type="button" class="chat-chip-btn" onclick="sendChatChip('Cây chà sàn 3in1 có kèm nhíp gắp tóc không?')">Cây chà sàn 3in1</button>
-          <button type="button" class="chat-chip-btn" onclick="sendChatChip('Cây gạt nước 360 độ dùng cho kính nào?')">Gạt nước xoay 360°</button>
+          <button type="button" class="chat-chip-btn" onclick="sendChatChip('Bàn chải mini đa năng có những màu nào?')">Bàn chải mini 8k</button>
+          <button type="button" class="chat-chip-btn" onclick="sendChatChip('Bàn chải khe rãnh 23cm có bán combo 3 hoặc 5 cây không?')">Khe rãnh 23cm từ 2k</button>
+          <button type="button" class="chat-chip-btn" onclick="sendChatChip('Cọ rửa bồn inox có làm xước tay không?')">Cọ bồn inox OTK196</button>
           <button type="button" class="chat-chip-btn" onclick="sendChatChip('Phí giao hàng và thời gian nhận?')">Phí ship & Giao nhanh</button>
           <button type="button" class="chat-chip-btn" onclick="sendChatChip('Có được kiểm tra hàng trước khi thanh toán không?')">Đồng kiểm COD</button>
-          <button type="button" class="chat-chip-btn" onclick="sendChatChip('Chính sách bảo hành khớp nối và chốt khóa?')">Bảo hành 30 ngày</button>
           <button type="button" class="chat-chip-btn" onclick="sendChatChip('Địa chỉ cửa hàng xem trực tiếp?')">Địa chỉ cửa hàng</button>
         </div>
       </div>
 
       <form class="live-chat-footer" id="live-chat-form" onsubmit="handleLiveChatSend(event)">
-        <input type="text" id="live-chat-input" placeholder="Hỏi về cây lau nhà, gạt nước, chà sàn 3in1..." autocomplete="off"/>
+        <input type="text" id="live-chat-input" placeholder="Hỏi về bàn chải mini, khe rãnh 23cm, cọ bồn inox..." autocomplete="off"/>
         <button type="submit" class="live-chat-send-btn" aria-label="Gửi">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
         </button>
@@ -987,16 +986,16 @@ function updateAccountUI() {
 // ── Live Stylist Chat Knowledge Engine (SoraHome Home Living) ──
 const STYLIST_KNOWLEDGE = [
   {
-    keys: ['lau nha', 'cay lau', 'san nha', 'san go', 'microfiber', 'hut bui', 'toc rung', 'tu vat'],
-    reply: 'Với sàn nhà và bụi mịn, SoraHome khuyên bạn nên dùng **Cây lau nhà tự vắt xoay 360°**. Cơ chế vắt khô trợ lực 2 chiều không bẩn tay, đầu lau sợi microfiber tĩnh điện gom sạch tóc rụng và bụi mịn mà không gây xước sàn gỗ hay gạch men.'
+    keys: ['mini', 'giay', 'lavabo', 'ban phim', 'mau', 'da nang'],
+    reply: '**Bàn Chải Mini Đa Năng** (8.000đ) có thiết kế đầu cọ bản rộng 4 hàng lông cước dày, tay cầm bo cong có lỗ treo tiện lợi và nhiều màu pastel Bắc Âu, rất hợp chà chân vòi lavabo, giặt giày dép và vệ sinh khe bàn phím.'
   },
   {
-    keys: ['toilet', 'bon cau', 'co toilet', 've sinh toilet', 'silicon', 'nha tam', 'phong tam'],
-    reply: 'Với bồn cầu và phòng tắm, sản phẩm tối ưu nhất là **Bộ cọ toilet silicon TPR treo tường**. Đầu cọ mềm dẻo 360° cọ sạch sâu mép vành bồn cầu, hoàn toàn không bám tóc hay đọng nước, đế treo tường thông thoáng tự khô ráo ngăn ngừa vi khuẩn.'
+    keys: ['khe', 'ranh', '23cm', 'cua so', 'ron gach', 'combo', 'le'],
+    reply: '**Bàn Chải Vệ Sinh Khe Rãnh 23cm** (chỉ từ 2.000đ) có đầu cọ vát góc 15° dễ dàng len sâu vào rãnh cửa lùa, khe tủ lạnh và ron gạch. Bạn có thể chọn mua lẻ 1 cây (2.000đ), combo 3 cây (6.000đ) hoặc combo 5 cây (10.000đ).'
   },
   {
-    keys: ['gat nuoc', 'kinh', 'lau kinh', 'bep', 'gian bep', 'khan lau', 'vet nuoc', 'guong'],
-    reply: 'Với mặt kính, gương phòng tắm và quầy bếp, bạn hãy dùng **Cây gạt nước silicone đa năng** kết hợp khăn lau sợi kép. Lưỡi gạt cao su mềm lướt êm, gạt sạch bọt xà phòng và nước đọng chỉ trong một đường lướt.'
+    keys: ['inox', 'bon rua', 'day noi', 'bep', 'chao', 'thep', 'otk196'],
+    reply: '**Cọ Rửa Bồn Inox Đa Năng (OTK196)** (9.000đ) dùng bó sợi thép không gỉ đan dày chịu lực cao và tay cầm inox bọc kín êm tay kèm móc treo chữ D, giúp đánh bay vết cháy đáy nồi và vết ố bồn rửa mà không cấn xước tay.'
   },
   {
     keys: ['ship', 'giao', 'freeship', 'phi', 'van chuyen', 'bao lau', 'nhanh', '24h'],
