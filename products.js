@@ -22,8 +22,7 @@ const PRODUCTS = [
       "images/products/ban-chai-mini-1.jpg",
       "images/products/ban-chai-mini-2.jpg",
       "images/products/ban-chai-mini-3.jpg",
-      "images/products/ban-chai-mini-4.jpg",
-      "images/products/ban-chai-mini-5.jpg"
+      "images/products/ban-chai-mini-4.jpg"
     ]
   },
   {
@@ -48,34 +47,32 @@ const PRODUCTS = [
       "images/products/ban-chai-khe-ranh-1.jpg",
       "images/products/ban-chai-khe-ranh-2.jpg",
       "images/products/ban-chai-khe-ranh-3.jpg",
-      "images/products/ban-chai-khe-ranh-4.jpg",
-      "images/products/ban-chai-khe-ranh-5.jpg"
+      "images/products/ban-chai-khe-ranh-4.jpg"
     ]
   },
   {
     id: 3,
     name: "Cọ Rửa Bồn Inox Đa Năng (Có Bọc)",
+    shortName: "Cọ Rửa Bồn Inox",
     category: "kitchen",
+    categoryName: "Cọ Rửa Bếp & Bồn Inox",
     price: 9000,
     originalPrice: 15000,
     rating: 5.0,
-    reviews: 12,
-    sold: 48,
-    badge: "Bán chạy",
+    reviewsCount: 48,
+    tag: "Bán chạy nhà bếp",
+    description: "Sợi thép không gỉ đan dày cứng cáp, chuyên đánh bay vết ố bồn rửa chén, mảng bám cháy xém đáy nồi và bếp gas. Tay cầm inox có bọc kín êm tay kèm móc treo chữ D.",
+    longDesc: "Cọ Rửa Bồn Inox Đa Năng Có Bọc SoraHome (Mã OTK196) sử dụng bó sợi thép không gỉ đan dày chịu lực cao, giúp xử lý nhanh cặn dầu mỡ, vết cháy đáy nồi chảo và vết ố lâu ngày ở bồn rửa chén inox. Phần tay cầm bằng inox dập bọc kín giúp cầm chắc tay, không cấn xước da tay khi chà mạnh và có sẵn móc treo chữ D gọn gàng.",
+    spec: "Trọng lượng: ~80g • Tay cầm inox có bọc êm tay • Móc treo chữ D • Mã OTK196",
+    material: "Thép không gỉ (Inox) đan dày bền bỉ, chống gỉ sét",
+    cardBg: "#F5F3EE",
+    cardAccent: "#0F5C6E",
     image: "images/products/co-rua-bon-inox-1.jpg",
-    shortDesc: "Sợi thép không gỉ đan dày cứng cáp, tay cầm bọc inox kín chống xước tay, có móc treo chữ D tiện lợi.",
-    specs: [
-      "Chất liệu: Thép không gỉ (Inox) đan dày bền bỉ",
-      "Thiết kế: Tay cầm có bọc inox êm tay, móc treo chữ D",
-      "Trọng lượng: ~80g | Mã sản phẩm: OTK196",
-      "Công dụng: Chà bồn rửa chén inox, lưới lọc rác, đáy nồi chảo, bếp gas"
-    ],
     gallery: [
       "images/products/co-rua-bon-inox-1.jpg",
       "images/products/co-rua-bon-inox-2.jpg",
       "images/products/co-rua-bon-inox-3.jpg",
-      "images/products/co-rua-bon-inox-4.jpg",
-      "images/products/co-rua-bon-inox-5.jpg"
+      "images/products/co-rua-bon-inox-4.jpg"
     ]
   }
 ];

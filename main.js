@@ -725,10 +725,6 @@ function productCardHTML(p) {
           </div>
         ` : ''}
 
-        <button class="btn-compare ${compared ? 'active' : ''}" data-compare-id="${p.id}" onclick="event.preventDefault(); event.stopPropagation(); toggleCompare(${p.id})" title="So sánh sản phẩm">
-          ${compared ? '✓ Đang so sánh' : '+ So sánh'}
-        </button>
-
         <button class="btn-wishlist ${wishlisted ? 'active' : ''}" onclick="event.preventDefault(); event.stopPropagation(); handleWishlist(${p.id}, this)" title="Lưu yêu thích">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="${wishlisted ? '#d6336c' : 'none'}" stroke="${wishlisted ? '#d6336c' : '#1d1d1f'}" stroke-width="2">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -1269,83 +1265,15 @@ function isCompared(id) {
   return getCompareList().includes(Number(id));
 }
 
-function updateCompareButtonsUI() {
-  const list = getCompareList();
-  document.querySelectorAll('.btn-compare[data-compare-id]').forEach(btn => {
-    const id = Number(btn.dataset.compareId);
-    const active = list.includes(id);
-    btn.classList.toggle('active', active);
-    btn.textContent = active ? '✓ Đang so sánh' : '+ So sánh';
-  });
-}
-
-function toggleCompare(id) {
-  const numId = Number(id);
-  let list = getCompareList();
-  if (list.includes(numId)) {
-    list = list.filter(x => x !== numId);
-    showToast('Đã bỏ khỏi danh sách so sánh');
-  } else {
-    if (list.length >= 2) {
-      showToast('Chỉ so sánh tối đa 2 sản phẩm cùng lúc', 'error');
-      return;
-    }
-    list.push(numId);
-    showToast(list.length === 2 ? 'Đã chọn đủ 2 sản phẩm để so sánh' : 'Chọn thêm 1 sản phẩm nữa để so sánh');
-  }
-  saveCompareList(list);
-  updateCompareButtonsUI();
-  renderCompareBar();
-}
-
-function clearCompare() {
-  saveCompareList([]);
-  updateCompareButtonsUI();
-  renderCompareBar();
-}
-
+function updateCompareButtonsUI() {}
+function toggleCompare() {}
+function clearCompare() {}
 function renderCompareBar() {
-  if (typeof PRODUCTS === 'undefined') return;
-  const list = getCompareList();
-  let bar = document.getElementById('compare-bar');
-
-  if (list.length === 0) {
-    if (bar) bar.remove();
-    return;
-  }
-
-  if (!bar) {
-    bar = document.createElement('div');
-    bar.id = 'compare-bar';
-    bar.className = 'compare-bar';
-    document.body.appendChild(bar);
-  }
-
-  const items = list.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
-  bar.innerHTML = `
-    <div class="compare-bar-items">
-      ${items.map(p => `
-        <div class="compare-chip">
-          <img src="${p.image}" alt="${p.shortName || p.name}"/>
-          <span>${p.shortName || p.name}</span>
-          <button type="button" onclick="toggleCompare(${p.id})" aria-label="Bỏ ${p.name}">×</button>
-        </div>
-      `).join('')}
-      ${items.length === 1 ? '<div class="compare-placeholder">Chọn thêm 1 món nữa...</div>' : ''}
-    </div>
-    <div class="compare-bar-actions">
-      <button type="button" class="btn-compare-clear" onclick="clearCompare()">Xóa</button>
-      <button type="button" class="btn-primary btn-compare-go" ${items.length < 2 ? 'disabled' : ''} onclick="openCompareModal()">
-        So sánh (${items.length}/2)
-      </button>
-    </div>
-  `;
+  const bar = document.getElementById('compare-bar');
+  if (bar) bar.remove();
 }
-
 function openCompareModal() {
-  if (typeof PRODUCTS === 'undefined') return;
-  const items = getCompareList().map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
-  if (items.length < 2) return;
+  return;
 
   let modal = document.getElementById('compare-modal');
   if (!modal) {
@@ -1436,33 +1364,33 @@ function closeCompareModal() {
   if (modal) modal.classList.remove('show');
 }
 
-// ── Feature 2: Smart 3-Step Tool Quiz & Space Combos ──
+// ── Feature 2: Smart 3-Step Tool Quiz ──
 const QUIZ_STEPS = [
   {
     key: 'area',
     question: 'Bước 1/3: Bạn muốn làm sạch khu vực nào nhất?',
     options: [
-      { value: 'floor', label: 'Phòng khách & Sàn nhà', desc: 'Sàn gỗ, gạch men, gầm bàn ghế' },
-      { value: 'bathroom', label: 'Phòng tắm & Toilet', desc: 'Chân tường, ron gạch, bồn cầu' },
-      { value: 'glass', label: 'Gian bếp & Mặt kính', desc: 'Gương soi, vách kính, mặt bàn đá' }
+      { value: 'crevice', label: 'Khe cửa sổ, rãnh lùa & ron gạch', desc: 'Các khe hẹp, rãnh sâu khó chạm tay' },
+      { value: 'bathroom', label: 'Phòng tắm, lavabo & giày dép', desc: 'Chân vòi nước, cổ áo, đế giày' },
+      { value: 'kitchen', label: 'Bồn rửa chén inox & đáy nồi', desc: 'Lưới lọc rác, vết cháy đáy nồi, bếp ga' }
     ]
   },
   {
     key: 'need',
-    question: 'Bước 2/3: Vấn đề khiến bạn khó chịu nhất là gì?',
+    question: 'Bước 2/3: Loại vết bẩn bạn cần xử lý là gì?',
     options: [
-      { value: 'daily', label: 'Bụi mịn, tóc rụng hàng ngày', desc: 'Cần lau nhanh, khô ráo, không chạm tay' },
-      { value: 'stain', label: 'Rêu mốc, cặn canxi & góc kẹt', desc: 'Cần cọ cứng chà sạch khe hẹp' },
-      { value: 'water', label: 'Nước đọng & vệt ố trên mặt phẳng', desc: 'Cần gạt sạch nước tức thì' }
+      { value: 'dust', label: 'Bụi bẩn, cặn kẹt trong khe hẹp', desc: 'Cần đầu cọ mỏng, dài dễ len sâu' },
+      { value: 'soap', label: 'Cặn xà phòng, bùn đất thông thường', desc: 'Cần lông cước nylon dày, không làm trầy bề mặt' },
+      { value: 'burn', label: 'Vết cháy xém, dầu mỡ cứng đầu', desc: 'Cần sợi thép không gỉ chịu lực mạnh' }
     ]
   },
   {
     key: 'priority',
     question: 'Bước 3/3: Bạn ưu tiên tiêu chí nào nhất?',
     options: [
-      { value: 'fast', label: 'Nhanh gọn, tiết kiệm sức', desc: 'Bàn lau rộng, trợ lực nhẹ nhàng' },
-      { value: 'deep', label: 'Sạch sâu từng ngóc ngách', desc: 'Đầu cọ chuyên dụng, len lỏi khe nhỏ' },
-      { value: 'budget', label: 'Gọn nhẹ & tiết kiệm chi phí', desc: 'Đa năng, giá hợp lý nhất' }
+      { value: 'budget', label: 'Siêu tiết kiệm từ 2.000đ', desc: 'Có lựa chọn mua lẻ hoặc nhiều cây thay thế' },
+      { value: 'grip', label: 'Cầm êm tay, màu sắc gọn đẹp', desc: 'Thiết kế công thái học, có lỗ treo tiện lợi' },
+      { value: 'heavy', label: 'Cọ mạnh tay, bền bỉ lâu dài', desc: 'Tay cầm inox bọc kín, không đau tay' }
     ]
   }
 ];
@@ -1523,8 +1451,7 @@ function renderQuiz() {
           </div>
         `).join('')}
       </div>
-      <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
-        <button type="button" class="btn-primary" style="flex:1;" onclick="addComboToCart([${rec.items.map(i => i.id).join(',')}], 'bộ gợi ý')">Thêm cả ${rec.items.length} món vào giỏ</button>
+      <div style="display:flex; gap:10px; margin-top:14px;">
         <button type="button" class="btn-outline" onclick="resetQuiz()">Chọn lại</button>
       </div>
     </div>
@@ -1552,97 +1479,25 @@ function resetQuiz() {
 
 function getQuizRecommendation() {
   const { area, need, priority } = quizAnswers;
-  let primaryId = 4;
-  let secondaryId = 1;
-  let reason = 'Bộ đôi lau sàn và gạt nước giúp dọn dẹp nhanh gấp đôi mà không cần chạm tay vào nước bẩn.';
+  let primaryId = 2;
+  let reason = 'Bàn Chải Vệ Sinh Khe Rãnh 23cm giúp len sâu vào rãnh cửa sổ, khe ron gạch với chi phí chỉ từ 2.000đ.';
 
-  if (area === 'bathroom') {
-    if (need === 'stain' || priority === 'deep') {
-      primaryId = 2;
-      secondaryId = 5;
-      reason = 'Đầu cọ chữ V 90° xử lý sạch ron gạch & chân tường, kết hợp Bộ Cọ Toilet 3in1 kháng khuẩn.';
-    } else {
-      primaryId = 3;
-      secondaryId = 2;
-      reason = 'Cây Chà Sàn 3in1 vừa cọ sạch cặn canxi vừa gạt khô sàn nhà tắm chống trơn trượt tức thì.';
-    }
-  } else if (area === 'glass') {
+  if (area === 'kitchen' || need === 'burn' || priority === 'heavy') {
+    primaryId = 3;
+    reason = 'Cọ Rửa Bồn Inox Đa Năng (OTK196) dùng sợi thép không gỉ đan dày và tay cầm bọc inox êm tay, đánh bay vết cháy đáy nồi & cặn bồn rửa.';
+  } else if (area === 'bathroom' || need === 'soap' || priority === 'grip') {
     primaryId = 1;
-    secondaryId = need === 'stain' ? 3 : 4;
-    reason = 'Lưỡi silicon 35cm khớp xoay 360° gạt sạch 100% bọt xà phòng, dầu mỡ và vệt nước trên kính & bàn bếp.';
-  } else {
-    primaryId = priority === 'budget' ? 1 : 4;
-    secondaryId = priority === 'budget' ? 3 : 1;
-    reason = 'Bàn lau 45cm tự vắt kiệt 95% nước, hút sạch bụi mịn & tóc rụng trên sàn gỗ và gạch men.';
+    reason = 'Bàn Chải Mini Đa Năng có đầu cọ 4 hàng lông dày chắc, vừa chà chân vòi lavabo êm ái vừa giặt giày dép không trầy xước.';
   }
 
-  const items = [primaryId, secondaryId]
-    .map(id => PRODUCTS.find(p => p.id === id))
-    .filter(Boolean);
+  const items = [primaryId].map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
   return { items, reason };
-}
-
-const SPACE_COMBOS = [
-  {
-    id: 'combo-bathroom',
-    title: 'Combo Nhà Tắm Sạch Khuẩn',
-    desc: 'Chà góc tường + Chà sàn 3in1 + Bộ cọ Toilet 3in1',
-    productIds: [2, 3, 5]
-  },
-  {
-    id: 'combo-living',
-    title: 'Combo Sàn Nhà & Kính Sáng Bóng',
-    desc: 'Cây lau nhà tự vắt 45cm + Cây gạt nước xoay 360°',
-    productIds: [4, 1]
-  },
-  {
-    id: 'combo-full',
-    title: 'Combo Toàn Diện Tổ Ấm',
-    desc: 'Cây lau nhà 45cm + Chà sàn 3in1 + Gạt nước 360°',
-    productIds: [4, 3, 1]
-  }
-];
-
-function renderSpaceCombos() {
-  const container = document.getElementById('combo-list');
-  if (!container || typeof PRODUCTS === 'undefined') return;
-
-  container.innerHTML = SPACE_COMBOS.map(combo => {
-    const items = combo.productIds.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
-    const total = items.reduce((s, p) => s + p.price, 0);
-    return `
-      <div class="combo-item">
-        <div class="combo-thumbs">
-          ${items.map(p => `<img src="${p.image}" alt="${p.shortName || p.name}"/>`).join('')}
-        </div>
-        <div style="flex:1; min-width:0;">
-          <div class="combo-name">${combo.title}</div>
-          <div class="combo-desc">${combo.desc}</div>
-          <div class="combo-meta">
-            <span class="combo-price">${fmt(total)}</span>
-            <span class="combo-ship-tag">Freeship</span>
-          </div>
-        </div>
-        <button type="button" class="btn-primary combo-add-btn" onclick="addComboToCart([${combo.productIds.join(',')}], '${combo.title}')">
-          Thêm cả bộ
-        </button>
-      </div>
-    `;
-  }).join('');
-}
-
-function addComboToCart(ids, label) {
-  if (!Array.isArray(ids) || typeof addToCart !== 'function') return;
-  ids.forEach(id => addToCart(id, 1, null));
-  showToast(`Đã thêm ${label || 'combo'} (${ids.length} món) vào giỏ hàng`);
 }
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => {
     renderQuiz();
-    renderSpaceCombos();
   });
 } else {
   renderQuiz();
-  renderSpaceCombos();
 }
